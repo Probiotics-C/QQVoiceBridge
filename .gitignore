@@ -1,0 +1,57 @@
+# ---- .NET / Visual Studio ----
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Ll]og/
+[Ll]ogs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.userprefs
+.vs/
+.vscode/
+.idea/
+
+# ---- 构建产物（发布包走 GitHub Releases，不入库）----
+发布/
+publish/
+*.zip
+*.7z
+*.rar
+
+# ---- 运行期生成物 ----
+*.wav
+*.log
+*.pdb
+*.ilk
+*.exp
+*.lib
+*.obj
+*.tlog
+
+# ---- NuGet / SDK ----
+*.nupkg
+*.snupkg
+packages/
+.nuget/
+project.lock.json
+project.fragment.lock.json
+artifacts/
+artifacts.json
+
+# ---- Windows ----
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.stackdump
+*.swp
+*~
+
+# ---- 编辑器 ----
+*.code-workspace
+.obsidian/

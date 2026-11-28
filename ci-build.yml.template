@@ -1,0 +1,41 @@
+name: build
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  windows-x64:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET 9
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+
+      - name: Build (Release)
+        run: dotnet build src/QQVoiceBridge/QQVoiceBridge.csproj -c Release --nologo
+
+      - name: Collect output
+        shell: pwsh
+        run: |
+          $out = 'artifact'
+          New-Item -ItemType Directory -Force -Path $out | Out-Null
+          $bin = 'src/QQVoiceBridge/bin/Release/net9.0-windows'
+          Copy-Item "$bin/QQVoiceBridge.exe" $out
+          Copy-Item "$bin/QQVoiceBridge.dll" $out
+          Copy-Item "$bin/QQVoiceBridge.deps.json" $out
+          Copy-Item "$bin/QQVoiceBridge.runtimeconfig.json" $out
+          Copy-Item 'README.md' $out
+          Copy-Item '使用说明.md' $out
+          Copy-Item '运行.bat','诊断链路.bat' $out
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: QQVoiceBridge-win-x64
+          path: artifact/*
