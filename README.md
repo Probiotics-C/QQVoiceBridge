@@ -153,6 +153,7 @@ QQVoiceBridge.exe --tone         # 往大饼虚拟输出播 4 秒测试音
 ---
 
 ## 目录结构
+
 ```
 QQvoicechange(daming)\
 ├─ 运行.bat / 诊断链路.bat      便捷脚本
@@ -168,7 +169,7 @@ QQvoicechange(daming)\
 │  ├─ Ui.cs                     深色主题控件（卡片/电平条/单选/状态灯）
 │  ├─ Probe.cs / Diag.cs        链路探针与命令行诊断
 │  └─ Program.cs
-└─ .github\workflows\build.yml  Windows CI 构建
+└─ .github\workflows\build.yml  Windows CI 构建模板
 ```
 
 ---
